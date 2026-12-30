@@ -25,16 +25,32 @@ pip install -r requirements.txt
 To run the script, use the following command:
 
 ``` bash
-python /src/main.py --ip <target_ip> --port <target_port> --count <packet_count>
+python /src/main.py --ip <target_ip> --port <target_port> --count <packet_count> [--source <source_ip>] [--threads <n>]
 ```
 
-Replace <target_ip>, <target_port>, and <packet_count> with your desired target IP, port number, and the number of packets to send, respectively.
+Replace `<target_ip>`, `<target_port>`, and `<packet_count>` with your desired target IP, port number, and the number of packets to send, respectively.
+
+| Flag | Description |
+| --- | --- |
+| `-i, --ip` | Target IPv4 address (required) |
+| `-p, --port` | Target port (required) |
+| `-c, --count` | Number of packets to send (default: 1000) |
+| `-s, --source` | Fixed source IPv4 address to "lock in" to (default: random private IP) |
+| `-t, --threads` | Number of worker threads (default: 10) |
 
  ## Example
 ```bash
 python /src/main.py -i 192.168.1.1 -p 80 -c 3000
 ```
-This command will send 3000 packets to the target IP 192.168.1.1 on port 80.
+This command will send 3000 packets to the target IP 192.168.1.1 on port 80, each from a random private source IP.
+
+To lock in to a single source IP (e.g. for a specific test case):
+
+```bash
+python /src/main.py -i 192.168.1.1 -p 80 -c 3000 --source 10.10.14.5
+```
+
+This sends all 3000 packets from the fixed source IP `10.10.14.5` instead of randomizing the source address.
 
 ## Important Considerations
 
